@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<bindings version="3.0" xmlns="https://jakarta.ee/xml/ns/jaxb">
+  <!--
+
+Ce fichier a été généré par Eclipse Implementation of JAXB, v4.0.6 
+Voir https://eclipse-ee4j.github.io/jaxb-ri 
+Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
+Généré le : 2026.12.02 à 12:08:48 AM GMT
+  -->
+  <bindings scd="x-schema::tns" if-exists="true" auto-acknowledge="true" xmlns:tns="http://uasz.sn/personnes">
+    <schemaBindings map="false">
+      <package name="sn.uasz.SOAP.ws"/>
+    </schemaBindings>
+    <bindings scd="tns:ajouterPersonneRequest" if-exists="true" auto-acknowledge="true">
+      <class ref="sn.uasz.SOAP.ws.AjouterPersonneRequest"/>
+    </bindings>
+    <bindings scd="tns:ajouterPersonneResponse" if-exists="true" auto-acknowledge="true">
+      <class ref="sn.uasz.SOAP.ws.AjouterPersonneResponse"/>
+    </bindings>
+    <bindings scd="tns:rechercherPersonneRequest" if-exists="true" auto-acknowledge="true">
+      <class ref="sn.uasz.SOAP.ws.RechercherPersonneRequest"/>
+    </bindings>
+    <bindings scd="tns:rechercherPersonneResponse" if-exists="true" auto-acknowledge="true">
+      <class ref="sn.uasz.SOAP.ws.RechercherPersonneResponse"/>
+    </bindings>
+    <bindings scd="~tns:personneType" if-exists="true" auto-acknowledge="true">
+      <class ref="sn.uasz.SOAP.ws.PersonneType"/>
+    </bindings>
+    <bindings scd="tns:listerPersonnesRequest" if-exists="true" auto-acknowledge="true">
+      <class ref="sn.uasz.SOAP.ws.ListerPersonnesRequest"/>
+    </bindings>
+    <bindings scd="tns:listerPersonnesResponse" if-exists="true" auto-acknowledge="true">
+      <class ref="sn.uasz.SOAP.ws.ListerPersonnesResponse"/>
+    </bindings>
+    <bindings scd="tns:modifierPersonneRequest" if-exists="true" auto-acknowledge="true">
+      <class ref="sn.uasz.SOAP.ws.ModifierPersonneRequest"/>
+    </bindings>
+    <bindings scd="tns:modifierPersonneResponse" if-exists="true" auto-acknowledge="true">
+      <class ref="sn.uasz.SOAP.ws.ModifierPersonneResponse"/>
+    </bindings>
+    <bindings scd="tns:supprimerPersonneRequest" if-exists="true" auto-acknowledge="true">
+      <class ref="sn.uasz.SOAP.ws.SupprimerPersonneRequest"/>
+    </bindings>
+    <bindings scd="tns:supprimerPersonneResponse" if-exists="true" auto-acknowledge="true">
+      <class ref="sn.uasz.SOAP.ws.SupprimerPersonneResponse"/>
+    </bindings>
+  </bindings>
+</bindings>
+

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Accueil — Annuaire SOAP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-content">
+      <div>
+        <h1>Gestion des Personnes</h1>
+       
+      </div>
+      <!-- Redirection vers la page d'ajout -->
+      <a href="ajouter.html" class="btn btn-white">+ Ajouter une personne</a>
+    </div>
+  </header>
+
+  <main class="page-full">
+    <section class="card">
+      <div class="card-header-flex">
+        <h2 class="card-title">📋 Liste des personnes (<span id="compteur">0</span>)</h2>
+
+        <form id="form-recherche" class="search-box" style="margin-bottom: 0;">
+          <input type="number" id="recherche-id" min="1" placeholder="Rechercher par ID...">
+          <button type="submit" class="btn btn-secondary">Rechercher</button>
+          <button type="button" id="btn-tout" class="btn btn-secondary">Tout</button>
+        </form>
+      </div>
+
+      <div id="zone-message" class="alert hidden"></div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Date de naissance</th>
+              <th>Adresse</th>
+              <th>Téléphone</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableau-corps">
+            <tr><td colspan="7" class="text-center">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="soap-api.js"></script>
+  <script>
+    const tableauCorps = document.getElementById('tableau-corps');
+    const zoneMessage = document.getElementById('zone-message');
+    const compteur = document.getElementById('compteur');
+
+    function afficherMessage(texte, estErreur = false) {
+      zoneMessage.textContent = (estErreur ? '⚠️ ' : '✅ ') + texte;
+      zoneMessage.className = estErreur ? 'alert alert-error' : 'alert alert-success';
+      zoneMessage.classList.remove('hidden');
+      if (!estErreur) setTimeout(() => zoneMessage.classList.add('hidden'), 3500);
+    }
+
+    // Afficher une notification si on revient de ajouter.html ou modifier.html
+    const paramsUrl = new URLSearchParams(window.location.search);
+    if (paramsUrl.get('msg') === 'ajoute') afficherMessage('Nouvelle personne ajoutée avec succès !');
+    if (paramsUrl.get('msg') === 'modifie') afficherMessage('Personne mise à jour avec succès !');
+
+    function afficherTableau(personnes) {
+      compteur.textContent = personnes.length;
+      if (personnes.length === 0) {
+        tableauCorps.innerHTML = '<tr><td colspan="7" class="text-center">Aucune personne enregistrée.</td></tr>';
+        return;
+      }
+
+      tableauCorps.innerHTML = personnes.map((p) => `
+        <tr>
+          <td><span class="badge-id">#${p.id}</span></td>
+          <td><strong>${p.nom.toUpperCase()}</strong></td>
+          <td>${p.prenom}</td>
+          <td>${p.dateNaissance}</td>
+          <td>${p.adresse}</td>
+          <td>${p.telephone}</td>
+          <td style="text-align: right;">
+            <a href="modifier.html?id=${p.id}" class="btn btn-sm-edit">Modifier</a>
+            <button class="btn btn-sm-delete" onclick="supprimer(${p.id}, '${p.prenom} ${p.nom}')">Supprimer</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function chargerListe() {
+      document.getElementById('recherche-id').value = '';
+      try {
+        const liste = await soapApi.lister();
+        afficherTableau(liste);
+      } catch (err) {
+        afficherMessage(err.message, true);
+        afficherTableau([]);
+      }
+    }
+
+    document.getElementById('form-recherche').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('recherche-id').value;
+      if (!id) return;
+      zoneMessage.classList.add('hidden');
+      try {
+        const p = await soapApi.rechercher(id);
+        afficherTableau(p ? [p] : []);
+      } catch (err) {
+        afficherMessage(err.message, true);
+        afficherTableau([]);
+      }
+    });
+
+    document.getElementById('btn-tout').addEventListener('click', () => {
+      zoneMessage.classList.add('hidden');
+      chargerListe();
+    });
+
+    async function supprimer(id, nomComplet) {
+      if (!window.confirm(`Supprimer définitivement ${nomComplet} ?`)) return;
+      try {
+        await soapApi.supprimer(id);
+        afficherMessage(`${nomComplet} a été supprimé(e).`);
+        chargerListe();
+      } catch (err) {
+        afficherMessage(err.message, true);
+      }
+    }
+
+    chargerListe();
+  </script>
+</body>
+</html>

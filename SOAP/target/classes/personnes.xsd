@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://uasz.sn/personnes"
+           targetNamespace="http://uasz.sn/personnes"
+           elementFormDefault="qualified">
+
+    <!-- Texte obligatoire : au moins un caractère visible -->
+    <xs:simpleType name="texte">
+        <xs:restriction base="xs:string">
+            <xs:pattern value=".*\S.*"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="personneType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="nom" type="tns:texte"/>
+            <xs:element name="prenom" type="tns:texte"/>
+            <xs:element name="dateNaissance" type="xs:date"/>
+            <xs:element name="adresse" type="tns:texte"/>
+            <xs:element name="telephone" type="tns:texte"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="ajouterPersonneRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="nom" type="tns:texte"/>
+            <xs:element name="prenom" type="tns:texte"/>
+            <xs:element name="dateNaissance" type="xs:date"/>
+            <xs:element name="adresse" type="tns:texte"/>
+            <xs:element name="telephone" type="tns:texte"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ajouterPersonneResponse">
+        <xs:complexType><xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="rechercherPersonneRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="rechercherPersonneResponse">
+        <xs:complexType><xs:sequence>
+            <xs:element name="personne" type="tns:personneType"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="listerPersonnesRequest">
+        <xs:complexType/>
+    </xs:element>
+
+    <xs:element name="listerPersonnesResponse">
+        <xs:complexType><xs:sequence>
+            <xs:element name="personne" type="tns:personneType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="modifierPersonneRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="nom" type="tns:texte"/>
+            <xs:element name="prenom" type="tns:texte"/>
+            <xs:element name="dateNaissance" type="xs:date"/>
+            <xs:element name="adresse" type="tns:texte"/>
+            <xs:element name="telephone" type="tns:texte"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="modifierPersonneResponse">
+        <xs:complexType><xs:sequence>
+            <xs:element name="succes" type="xs:boolean"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="supprimerPersonneRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="supprimerPersonneResponse">
+        <xs:complexType><xs:sequence>
+            <xs:element name="succes" type="xs:boolean"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+</xs:schema>

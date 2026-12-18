@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Modifier une personne — SOAP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-content">
+      <div>
+        <h1>Modifier la Personne <span id="titre-id"></span></h1>
+        <p class="subtitle">Mise à jour via l'opération SOAP <code>modifierPersonneRequest</code></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-form">
+    <a href="index.html" class="back-link">← Retour à la liste</a>
+
+    <section class="card">
+      <div id="zone-erreur" class="alert alert-error hidden"></div>
+
+      <form id="form-modif">
+        <div class="form-group">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" required>
+        </div>
+
+        <div class="form-group">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" required>
+        </div>
+
+        <div class="form-group">
+          <label for="dateNaissance">Date de naissance</label>
+          <input type="date" id="dateNaissance" required>
+        </div>
+
+        <div class="form-group">
+          <label for="adresse">Adresse</label>
+          <input type="text" id="adresse" required>
+        </div>
+
+        <div class="form-group">
+          <label for="telephone">Téléphone</label>
+          <input type="text" id="telephone" required>
+        </div>
+
+        <button type="submit" class="btn btn-warning">Mettre à jour</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="soap-api.js"></script>
+  <script>
+    const paramsUrl = new URLSearchParams(window.location.search);
+    const id = Number(paramsUrl.get('id'));
+    const zoneErreur = document.getElementById('zone-erreur');
+
+    if (!id) {
+      window.location.href = 'index.html';
+    }
+
+    document.getElementById('titre-id').textContent = `#${id}`;
+
+    // 1. Pré-remplir le formulaire en appelant rechercherPersonneRequest
+    async function chargerPersonne() {
+      try {
+        const p = await soapApi.rechercher(id);
+        if (!p) {
+          window.location.href = 'index.html';
+          return;
+        }
+        document.getElementById('nom').value = p.nom;
+        document.getElementById('prenom').value = p.prenom;
+        document.getElementById('dateNaissance').value = p.dateNaissance;
+        document.getElementById('adresse').value = p.adresse;
+        document.getElementById('telephone').value = p.telephone;
+      } catch (err) {
+        zoneErreur.textContent = '⚠️ ' + err.message;
+        zoneErreur.classList.remove('hidden');
+      }
+    }
+
+    // 2. Enregistrer les modifications
+    document.getElementById('form-modif').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      zoneErreur.classList.add('hidden');
+
+      const donnees = {
+        id: id,
+        nom: document.getElementById('nom').value.trim(),
+        prenom: document.getElementById('prenom').value.trim(),
+        dateNaissance: document.getElementById('dateNaissance').value,
+        adresse: document.getElementById('adresse').value.trim(),
+        telephone: document.getElementById('telephone').value.trim()
+      };
+
+      try {
+        await soapApi.modifier(donnees);
+        window.location.href = 'index.html?msg=modifie';
+      } catch (err) {
+        zoneErreur.textContent = '⚠️ ' + err.message;
+        zoneErreur.classList.remove('hidden');
+      }
+    });
+
+    chargerPersonne();
+  </script>
+</body>
+</html>

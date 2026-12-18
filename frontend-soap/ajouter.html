@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajouter une personne — SOAP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-content">
+      <div>
+        <h1>Ajouter une Personne</h1>
+        <p class="subtitle">Enregistrement via l'opération SOAP <code>ajouterPersonneRequest</code></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-form">
+    <a href="index.html" class="back-link">← Retour à la liste</a>
+
+    <section class="card">
+      <div id="zone-erreur" class="alert alert-error hidden"></div>
+
+      <form id="form-ajout">
+        <div class="form-group">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" placeholder="Ex: Diallo" required>
+        </div>
+
+        <div class="form-group">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" placeholder="Ex: Amadou" required>
+        </div>
+
+        <div class="form-group">
+          <label for="dateNaissance">Date de naissance</label>
+          <input type="date" id="dateNaissance" required>
+        </div>
+
+        <div class="form-group">
+          <label for="adresse">Adresse</label>
+          <input type="text" id="adresse" placeholder="Ex: Ziguinchor" required>
+        </div>
+
+        <div class="form-group">
+          <label for="telephone">Téléphone</label>
+          <input type="text" id="telephone" placeholder="Ex: 77 123 45 67" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enregistrer la personne</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="soap-api.js"></script>
+  <script>
+    document.getElementById('form-ajout').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const zoneErreur = document.getElementById('zone-erreur');
+      zoneErreur.classList.add('hidden');
+
+      const donnees = {
+        nom: document.getElementById('nom').value.trim(),
+        prenom: document.getElementById('prenom').value.trim(),
+        dateNaissance: document.getElementById('dateNaissance').value,
+        adresse: document.getElementById('adresse').value.trim(),
+        telephone: document.getElementById('telephone').value.trim()
+      };
+
+      try {
+        await soapApi.ajouter(donnees);
+        // Redirection automatique vers l'accueil après succès
+        window.location.href = 'index.html?msg=ajoute';
+      } catch (err) {
+        zoneErreur.textContent = '⚠️ ' + err.message;
+        zoneErreur.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
